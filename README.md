@@ -110,7 +110,7 @@ IP Webcam App (smartphone)
 3. Connect 4.7kΩ resistor between 3.3V and GPIO13
 
 ### ESP32 Firmware
-1. Open `intruder_detection_esp32.ino` in Arduino IDE
+1. Open `firmware/intruder_detection_esp32/intruder_detection_esp32.ino` in Arduino IDE
 2. Set credentials:
    ```c
    const char* ssid      = "YOUR_WIFI";
@@ -122,11 +122,11 @@ IP Webcam App (smartphone)
 ### Python Server
 1. Install dependencies:
    ```bash
-   pip install flask requests
+   pip install -r server/requirements.txt
    ```
 2. Create a Telegram bot via @BotFather → copy token
 3. Get your chat ID via @userinfobot
-4. Set in `alert_server.py`:
+4. Set in `server/alert_server.py`:
    ```python
    TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN"
    TELEGRAM_CHAT_ID   = "YOUR_CHAT_ID"
@@ -134,7 +134,7 @@ IP Webcam App (smartphone)
    ```
 5. Run:
    ```bash
-   python alert_server.py
+   python server/alert_server.py
    ```
 
 ### IP Webcam
@@ -171,8 +171,9 @@ IP Webcam App (smartphone)
 
 | File | Description |
 |------|-------------|
-| `intruder_detection_esp32.ino` | ESP32 firmware — sensor monitoring + HTTP trigger |
-| `alert_server.py` | Python Flask server — Telegram alert + camera feed |
+| `firmware/intruder_detection_esp32/intruder_detection_esp32.ino` | ESP32 firmware — sensor monitoring + HTTP trigger |
+| `server/alert_server.py` | Python Flask server — Telegram alert + camera feed |
+| `server/requirements.txt` | Python dependencies for the server |
 
 ---
 
